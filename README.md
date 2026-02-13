@@ -69,10 +69,6 @@ cd backend/TaskFlow.Api
   }
 }
 ```
-- Si usas instancia nombrada (ej. SQLEXPRESS):
-  - `Server=localhost\\SQLEXPRESS;...`
-- Si usas SQL Auth:
-  - `User Id=...;Password=...;`
 
 3. Ejecuta:
 ```bash
@@ -95,13 +91,13 @@ y exponer Swagger en:
 ### Reglas de negocio implementadas
 - El **título** de la tarea es obligatorio.
 - Una tarea debe tener un **usuario asignado**.
-- No se permite cambiar directamente de **Pending → Done** (debe pasar por InProgress).
+- No se permite cambiar directamente de **Pending → Done** (debe pasar por **InProgress**).
 
 ### Decisiones técnicas
 - Separación por capas: **Controller → Service → Repository**
-- Uso de **DTOs** para requests/responses
+- Uso de **DTOs** para requests y responses
 - Validaciones y manejo consistente de errores (HTTP 400/409/404, etc.)
-- Persistencia con SQL Server (EF / repositorios)
+- Persistencia con SQL Server 
 - Soporte JSON en SQL Server mediante columna `AdditionalDataJson` + `CHECK (ISJSON(...))`
 
 ---
@@ -146,5 +142,8 @@ Frontend por defecto:
 - **Usuarios**
   - Listar usuarios
   - Crear usuario (y refrescar listado)
+
+### Pendientes
+- **UI:** actualizar tabla inmediatamente tras cambio de estado (problema de change detection).
 
 ---
