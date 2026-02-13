@@ -1,0 +1,61 @@
+<div style="max-width: 980px; margin: 24px auto; padding: 0 16px;">
+  <h2>Tasks</h2>
+
+  <div style="display:flex; gap:12px; align-items:center; margin: 12px 0 18px;">
+    <label for="status">Status:</label>
+    <select id="status" [(ngModel)]="selectedStatus" (change)="load()">
+      <option *ngFor="let s of statuses" [ngValue]="s">{{ s }}</option>
+    </select>
+
+    <button (click)="load()">Refresh</button>
+  </div>
+
+  <p *ngIf="loading">Loading...</p>
+  <p *ngIf="error" style="color:#b00020;">{{ error }}</p>
+
+  <table *ngIf="!loading && !error" border="1" cellpadding="8" cellspacing="0" width="100%">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Assigned</th>
+        <th>Created</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let t of tasks">
+        <td>{{ t.id }}</td>
+
+        <td>
+          <strong>{{ t.title }}</strong>
+          <div *ngIf="t.description">{{ t.description }}</div>
+        </td>
+
+        <td>{{ t.status }}</td>
+
+        <td>{{ t.assignedUserName }} ({{ t.assignedUserId }})</td>
+
+        <td>{{ t.createdAt | date:'short' }}</td>
+
+        <td style="white-space: nowrap;">
+          <button
+            (click)="setStatus(t.id, 'InProgress')"
+            [disabled]="updatingId === t.id || !canMoveTo(t.status, 'InProgress')">
+            InProgress
+          </button>
+
+          <button
+            (click)="setStatus(t.id, 'Done')"
+            [disabled]="updatingId === t.id || !canMoveTo(t.status, 'Done')">
+            Done
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && !error && tasks.length === 0">No tasks found.</p>
+</div>

@@ -1,0 +1,47 @@
+<div style="max-width: 980px; margin: 24px auto; padding: 0 16px;">
+  <h2>Create Task</h2>
+
+  <p *ngIf="loadingUsers">Loading users...</p>
+
+  <p *ngIf="error" style="color:#b00020;">{{ error }}</p>
+  <p *ngIf="success" style="color: #0a7a0a;">{{ success }}</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" style="display:grid; gap:12px; max-width: 520px;">
+    <div>
+      <label>Title *</label><br />
+      <input formControlName="title" />
+      <div *ngIf="form.controls['title'].touched && form.controls['title'].invalid" style="color:#b00020;">
+        Title is required (max 200).
+      </div>
+    </div>
+
+    <div>
+      <label>Description</label><br />
+      <textarea formControlName="description" rows="3"></textarea>
+    </div>
+
+    <div>
+      <label>Assigned User *</label><br />
+      <select formControlName="assignedUserId">
+        <option [ngValue]="null">-- Select --</option>
+        <option *ngFor="let u of users" [ngValue]="u.id">
+          {{ u.name }} ({{ u.email }})
+        </option>
+      </select>
+      <div *ngIf="form.controls['assignedUserId'].touched && form.controls['assignedUserId'].invalid" style="color:#b00020;">
+        You must select a user.
+      </div>
+    </div>
+
+    <div>
+      <label>AdditionalDataJson (optional)</label><br />
+      <textarea formControlName="additionalDataJson" rows="4"
+        placeholder='{"priority":"High","dueDate":"2026-02-20","tags":["demo"]}'></textarea>
+      <small>Must be valid JSON or empty.</small>
+    </div>
+
+    <button type="submit" [disabled]="submitting">
+      {{ submitting ? 'Saving...' : 'Create' }}
+    </button>
+  </form>
+</div>

@@ -1,0 +1,52 @@
+<div style="max-width: 980px; margin: 24px auto; padding: 0 16px;">
+  <h2>Users</h2>
+
+  <p *ngIf="error" style="color:#b00020;">{{ error }}</p>
+  <p *ngIf="success" style="color:#0a7a0a;">{{ success }}</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" style="display:grid; gap:12px; max-width: 520px; margin-bottom: 18px;">
+    <div>
+      <label>Name *</label><br />
+      <input formControlName="name" />
+      <div *ngIf="form.controls['name'].touched && form.controls['name'].invalid" style="color:#b00020;">
+        Name is required (max 120).
+      </div>
+    </div>
+
+    <div>
+      <label>Email *</label><br />
+      <input formControlName="email" />
+      <div *ngIf="form.controls['email'].touched && form.controls['email'].invalid" style="color:#b00020;">
+        Valid email is required (max 255).
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="submitting">
+      {{ submitting ? 'Saving...' : 'Create User' }}
+    </button>
+  </form>
+
+  <p *ngIf="loading">Loading...</p>
+
+  <table *ngIf="!loading" border="1" cellpadding="8" cellspacing="0" width="100%">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.id }}</td>
+        <td>{{ u.name }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.createdAt | date:'short' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!loading && users.length === 0">No users found.</p>
+</div>
